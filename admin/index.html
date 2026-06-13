@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grind School — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--concrete:#CCCAC4;--plate:#F4F2EC;--ink:#17181A;--steel:#585C63;--steel-light:#8B8F96;--safety:#FF4A00;--safety-dark:#D63E00;--ok:#1F7A4D;--danger:#C0392B}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Archivo',sans-serif;background:var(--concrete);color:var(--ink);line-height:1.5}
+header{background:var(--ink);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:40;border-bottom:3px solid var(--safety)}
+header h1{font-family:'Anton',sans-serif;font-size:1.15rem;text-transform:uppercase;letter-spacing:.04em}
+header .right{display:flex;gap:8px;align-items:center}
+.layout{display:grid;grid-template-columns:300px 1fr;min-height:calc(100vh - 55px)}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+aside{background:#bfbdb7;border-right:2px solid var(--ink);padding:14px;overflow-y:auto}
+.side-item{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:2px solid var(--ink);background:var(--plate);border-radius:8px;padding:9px 11px;margin-bottom:8px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:.78rem;font-weight:600}
+.side-item.active{background:var(--ink);color:#fff}
+.side-item .grow{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.side-level{margin-top:14px}
+.side-level>.side-item{background:#e7e5df}
+.side-trick{margin-left:16px}
+.mini{font-size:.66rem;color:var(--steel-light);font-weight:400}
+main{padding:22px;max-width:980px}
+.panel{background:var(--plate);border:2px solid var(--ink);border-radius:10px;box-shadow:5px 5px 0 rgba(23,24,26,.85);padding:20px;margin-bottom:22px}
+.panel h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:1.3rem;margin-bottom:14px;letter-spacing:.02em}
+label{display:block;font-family:'IBM Plex Mono',monospace;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--steel);margin:12px 0 4px}
+input[type=text],input[type=number],select,textarea{width:100%;border:2px solid var(--ink);border-radius:6px;background:#fff;font:inherit;font-size:.92rem;padding:8px 10px}
+textarea{min-height:96px;resize:vertical;font-family:'IBM Plex Mono',monospace;font-size:.84rem}
+textarea.tall{min-height:150px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 16px}
+@media(max-width:700px){.row,.row3{grid-template-columns:1fr}}
+.btn{font-family:'IBM Plex Mono',monospace;font-size:.74rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:8px 13px;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 rgba(23,24,26,.85)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(23,24,26,.85)}
+.btn-primary{background:var(--safety);color:#fff;border-color:var(--safety-dark)}
+.btn-ok{background:var(--ok);color:#fff;border-color:#155c39}
+.btn-danger{background:var(--danger);color:#fff;border-color:#8e2a1f}
+.btn-sm{padding:4px 8px;font-size:.66rem;box-shadow:2px 2px 0 rgba(23,24,26,.85)}
+.btnbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.lang-tabs{display:flex;gap:0;border:2px solid var(--ink);border-radius:6px;overflow:hidden;width:max-content;margin-top:14px}
+.lang-tabs button{font-family:'IBM Plex Mono',monospace;font-size:.78rem;font-weight:600;padding:7px 16px;border:none;background:#fff;cursor:pointer;border-right:1.5px solid var(--ink)}
+.lang-tabs button:last-child{border-right:none}
+.lang-tabs button.active{background:var(--ink);color:#fff}
+.block-item{border:2px solid var(--ink);border-radius:8px;background:#fff;padding:12px;margin-top:12px}
+.block-item .bhead{display:flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:.72rem;font-weight:600;text-transform:uppercase}
+.block-item .bhead .grow{flex:1}
+.link-item{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:8px;align-items:center}
+.hint{font-size:.78rem;color:var(--steel);margin-top:4px}
+.toast{position:fixed;bottom:18px;right:18px;background:var(--ink);color:#fff;border:2px solid var(--safety);border-radius:8px;padding:10px 16px;font-family:'IBM Plex Mono',monospace;font-size:.78rem;display:none;z-index:60}
+.muted{color:var(--steel-light)}
+.empty{font-family:'IBM Plex Mono',monospace;color:var(--steel);padding:30px;text-align:center}
+hr{border:none;border-top:1.5px dashed var(--steel-light);margin:18px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Grind School · Admin</h1>
+  <div class="right">
+    <button class="btn btn-sm" id="btn-add-level">+ Level</button>
+    <a class="btn btn-sm" href="/" target="_blank" rel="noopener" style="text-decoration:none">↗ View site</a>
+  </div>
+</header>
+<div class="layout">
+  <aside id="sidebar"><div class="empty">Loading…</div></aside>
+  <main id="editor"><div class="empty">Select an item on the left to edit it.</div></main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/admin/admin.js"></script>
+</body>
+</html>

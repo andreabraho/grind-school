@@ -1,0 +1,15 @@
+{
+  "name": "grind-school-cms",
+  "version": "1.0.0",
+  "description": "Aggressive inline skating course — public site + admin CMS (Express + MongoDB)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node scripts/seed.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "express": "^4.19.2",
+    "mongoose": "^8.5.0"
+  }
+}

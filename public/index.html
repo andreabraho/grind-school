@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grind School — Aggressive Inline Skating Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+/* extra: content blocks */
+.block-html{margin-top:16px;font-size:.95rem;color:#26272b}
+.block-html h1,.block-html h2,.block-html h3{font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:14px 0 6px}
+.block-html p{margin-bottom:8px}
+.block-html ul,.block-html ol{margin:8px 0 8px 22px}
+.block-img{margin-top:16px}
+.block-img img{display:block;width:100%;height:auto;border:2px solid var(--ink);border-radius:8px;background:#fff}
+.block-img .pos-caption{margin-top:6px}
+#loading{max-width:var(--maxw);margin:60px auto;padding:0 22px;font-family:'IBM Plex Mono',monospace;color:var(--steel)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hero-inner">
+    <div class="topbar">
+      <div class="brand">GRIND SCHOOL · AGGRESSIVE INLINE</div>
+      <div class="lang-toggle" role="group" aria-label="Language" id="lang-toggle"></div>
+    </div>
+    <h1 id="hero-title"></h1>
+    <p class="hero-sub" data-t="heroSub"></p>
+    <div class="hero-meta">
+      <span data-t="metaTricks"></span>
+      <span data-t="metaLevels"></span>
+      <span data-t="metaVideos"></span>
+    </div>
+    <div class="hero-rail" aria-hidden="true"></div>
+  </div>
+</header>
+
+<nav class="levels-nav" aria-label="Levels">
+  <div class="levels-nav-inner" id="levels-nav"></div>
+</nav>
+
+<div class="howto">
+  <div class="howto-box">
+    <h2 data-t="howTitle"></h2>
+    <p data-t="howP1"></p>
+    <p data-t="howP2"></p>
+    <div class="legend" id="legend"></div>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pbar">
+    <div class="progress-fill" id="pfill"></div>
+  </div>
+  <div class="progress-label" id="plabel"></div>
+</div>
+
+<main id="course"><div id="loading">Loading course…</div></main>
+
+<footer>
+  <div class="foot-inner">
+    <h3 data-t="footTitle"></h3>
+    <p data-t="footP1"></p>
+    <p data-t="footP2"></p>
+    <p>
+      <a href="https://www.youtube.com/@Thisissoul" target="_blank" rel="noopener">ThisIsSoul</a> ·
+      <a href="https://www.youtube.com/c/MichaelWitzemann" target="_blank" rel="noopener">Michael Witzemann</a> ·
+      <a href="https://www.youtube.com/channel/UCWuWxe37l9_cqgHFwtICixg" target="_blank" rel="noopener">Back to Blading</a> ·
+      <a href="https://www.skamidan.com/en/blogs/aggressive-inline-skating-tutorials-and-learning" target="_blank" rel="noopener">SkaMiDan</a> ·
+      <a href="https://www.youtube.com/channel/UC9FH1mkHLFQuPPEPu9CfR1A" target="_blank" rel="noopener">Acosta Blades</a> ·
+      <a href="https://www.youtube.com/channel/UC_cMnM6u3xJ3yeW1jzIHgaQ" target="_blank" rel="noopener">Ricardo Lino</a> ·
+      <a href="https://bookofgrinds.com" target="_blank" rel="noopener">Book of Grinds</a>
+    </p>
+    <div class="safety-note" data-t="footSafety"></div>
+  </div>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
