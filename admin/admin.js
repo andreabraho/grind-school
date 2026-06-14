@@ -261,8 +261,69 @@ async function swapOrder(list, item, dir, save) {
   renderAll();
 }
 
+/* ---------------- import trick (JSON) ---------------- */
+function openImportModal() {
+  $('#import-level').innerHTML = sortedLevels().map((l, i) =>
+    `<option value="${l._id}">L${i} — ${esc((l.i18n.en && l.i18n.en.t) || 'Untitled')}</option>`).join('');
+  $('#import-json').value = '';
+  $('#import-modal').style.display = 'flex';
+}
+function closeImportModal() { $('#import-modal').style.display = 'none'; }
+
+// Resolve target level: explicit levelId → levelOrder mapping → fallback selector
+function resolveLevelId(obj, fallbackId) {
+  if (obj.levelId && S.levels.some(l => String(l._id) === String(obj.levelId))) return String(obj.levelId);
+  if (obj.levelOrder != null) {
+    const l = S.levels.find(x => Number(x.order) === Number(obj.levelOrder));
+    if (l) return String(l._id);
+  }
+  return fallbackId;
+}
+
+async function doImport() {
+  const raw = $('#import-json').value.trim();
+  if (!raw) return toast('Incolla prima un JSON del trick', true);
+  let parsed;
+  try { parsed = JSON.parse(raw); }
+  catch (err) { return toast('JSON non valido: ' + err.message, true); }
+  const items = Array.isArray(parsed) ? parsed : [parsed];
+  const fallbackId = $('#import-level').value;
+  let lastId = null, ok = 0;
+  for (const obj of items) {
+    if (!obj || typeof obj !== 'object') { toast('Voce ignorata: non è un oggetto', true); continue; }
+    const levelId = resolveLevelId(obj, fallbackId);
+    if (!levelId) { toast('Nessun livello di destinazione per "' + (obj.key || '?') + '"', true); continue; }
+    const body = {
+      levelId,
+      order: obj.order != null ? Number(obj.order) : levelTricks(levelId).length,
+      key: obj.key || 'trick-' + Date.now(),
+      fam: obj.fam || 'basic',
+      diff: obj.diff || 1,
+      video: obj.video || null,
+      links: Array.isArray(obj.links) ? obj.links : [],
+      search: obj.search || '',
+      img: obj.img || null,
+      svg: obj.svg || null,
+      i18n: obj.i18n || {},
+      blocks: Array.isArray(obj.blocks) ? obj.blocks : []
+    };
+    try { const t = await api('POST', '/api/admin/tricks', body); S.tricks.push(t); lastId = t._id; ok++; }
+    catch (err) { toast('Import fallito per "' + body.key + '": ' + err.message, true); }
+  }
+  if (ok) {
+    closeImportModal();
+    if (lastId) sel = { type: 'trick', id: lastId };
+    renderAll();
+    toast(ok === 1 ? 'Trick importato' : ok + ' trick importati');
+  }
+}
+
 /* ---------------- events ---------------- */
 document.addEventListener('click', async e => {
+  if (e.target.id === 'btn-import-trick') return openImportModal();
+  if (e.target.id === 'import-cancel' || e.target.id === 'import-modal') return closeImportModal();
+  if (e.target.id === 'import-go') return doImport();
+
   const sb = e.target.closest('[data-sel]');
   if (sb) { collectCurrent(); sel = { type: sb.dataset.sel, id: sb.dataset.id || null }; renderAll(); return; }
 
